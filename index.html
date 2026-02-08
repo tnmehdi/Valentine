@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, pink, hotpink);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: white;
+      margin-bottom: 30px;
+      font-weight: normal;
+    }
+
+    .buttons {
+      position: relative;
+      width: 320px;
+      height: 220px;
+    }
+
+    button {
+      padding: 14px 22px;
+      font-size: 18px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #yes {
+      background: red;
+      color: white;
+      z-index: 2;
+    }
+
+    #no {
+      position: absolute;
+      background: white;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 4s linear;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TEXTE PRINCIPAL -->
+  <h1 id="title">Lina, mon amour ❤️</h1>
+  <h2 id="question">Est-ce que tu veux bien être ma Valentine ?</h2>
+
+  <div class="buttons">
+    <button id="yes">Ouii ♥️</button>
+    <button id="no">Non (bouu)</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const question = document.getElementById("question");
+
+    let yesScale = 1;
+    let phraseIndex = 0;
+
+    /* ✏️ ICI TU PEUX CHANGER LES PHRASES QUAND ELLE DIT NON */
+    const phrasesNon = [
+      "Oh non 😭",
+      "Mais stp 🥺",
+      "Allez dis oui 💕",
+      "Tu me fais ça 😢",
+      "Dernière chance 😏"
+    ];
+
+    function moveNo() {
+      const x = Math.random() * 260;
+      const y = Math.random() * 160;
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      // Agrandir le OUI
+      yesScale += 0.18;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      // Changer la phrase
+      question.textContent = phrasesNon[phraseIndex % phrasesNon.length];
+      phraseIndex++;
+    }
+
+    // PC
+    noBtn.addEventListener("mouseover", moveNo);
+
+    // Téléphone
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNo();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <h1 style="color:white;">Yesss 💖😍</h1>
+        <h2 style="color:white;">j’ai trop trop hâte ❤️</h2>
+      `;
+    });
+
+    // Cœurs qui montent
+    function heart() {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = "❤️";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.animationDuration = (3 + Math.random() * 2) + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 4000);
+    }
+
+    setInterval(heart, 300);
+  </script>
+
+</body>
+</html>
